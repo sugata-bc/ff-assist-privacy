@@ -1,0 +1,22 @@
+/* style.css */
+#customCustomerInfoCopyButton {
+  /* 既存のBootstrapスタイル (btn btn-info btn-xs) に任せる場合、ここは空でも可 */
+  /* もし独自のスタイルを適用したい場合: */
+  /*
+  padding: 3px 8px;
+  font-size: 12px;
+  background-color: #17a2b8;
+  color: white;
+  border: 1px solid #17a2b8;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out;
+  */
+}
+
+/*
+#customCustomerInfoCopyButton:hover {
+  background-color: #138496;
+  border-color: #117a8b;
+}
+*/

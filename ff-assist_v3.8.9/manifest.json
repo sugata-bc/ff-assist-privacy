@@ -1,0 +1,87 @@
+{
+  "manifest_version": 3,
+  "name": "FFアシスト",
+  "version": "3.8.9",
+  "description": "表示中のページの特定の顧客情報をクリップボードにコピーします。ページ内にコピーボタンも設置します。また、特定の条件下でポップアップを表示します。チャットワークのメッセージを装飾する機能も含まれています。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnLjqPQOGZ1f8Eo1AHjN3zli+ixFiVHb4FT25H90Hxg0HnbbAQ2/SuUUrxT27ILxI+6KQgAI56KBF7Dw5b94xkNQMGis6QNgJi2bplCUQhrXeXxC3XWAKa3xxd0JFyMHMtbTe0CQat7yZIsXpqt00WJSWsRaw6mso1elFaoNmv+l48OW7ogllw76PGd7vHMWYowcQyAhN3lTPfoHV6O4sPe5cjvfU1RBYqE3uOZqWcRnRUUywSA501v16dex/jkYuBtNirjw1rp1+GQe9J8rwDCGgCYnqpXiujl/plh6P0G5hwDfXWXQbtz1ocz2lEvtp088/JZWaFnTbtuJt6IneWwIDAQAB",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "identity"
+  ],
+  "host_permissions": [
+    "https://script.google.com/*",
+    "https://script.googleusercontent.com/*",
+    "https://script.googleapis.com/*"
+  ],
+  "action": {
+    "default_title": "顧客情報をコピー"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://fanfare-shop.com/admin/cs/customers/*"],
+      "js": ["ecf_customer_copy.js"],
+      "css": ["style.css"]
+    },
+    {
+      "matches": ["https://fanfare-shop.com/admin/cs/customers/*/versions"],
+      "js": ["ecf_versions_layout.js"]
+    },
+    {
+      "matches": ["https://fanfare-shop.com/admin/orders/*/versions"],
+      "js": ["ecf_versions_layout.js"]
+    },
+    {
+      "matches": ["https://fanfare-shop.com/admin/subs_orders/*/versions"],
+      "js": ["ecf_versions_layout.js"]
+    },
+    {
+      "matches": ["https://fanfare-shop.com/admin/customers/*/versions"],
+      "js": ["ecf_versions_layout.js"]
+    },
+    {
+      "matches": ["https://fanfare2.relationapp.jp/tickets/*"],
+      "js": ["relation_nice_try.js", "relation_notice.js"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": ["https://www.chatwork.com/*"],
+      "js": ["chatwork_chat_style.js"]
+    },
+    {
+      "matches": ["https://fanfare-shop.com/admin/orders/*/edit*"],
+      "js": ["ecf_address_counter.js"],
+      "all_frames": true
+    },
+    {
+      "matches": ["https://fanfare-shop.com/admin/customers/*/edit*"],
+      "js": ["ecf_address_counter.js"],
+      "all_frames": true
+    },
+    {
+      "matches": ["https://fanfare-shop.com/admin/cs/customers/*"],
+      "js": ["ecf_address_counter.js"],
+      "all_frames": true
+    },
+    {
+      "matches": ["https://fanfare-shop.com/admin/cs/customers/*/orders"],
+      "js": ["ecf_orders_page_handler.js"]
+    }
+  ],
+  "options_page": "relation_notice_popup.html",
+  "web_accessible_resources": [
+    {
+      "resources": ["relation_notice_popup.html", "relation_notice_popup.js"],
+      "matches": ["https://fanfare2.relationapp.jp/*"]
+    }
+  ],
+  "icons": {
+    "16": "images/icon16.png",
+    "48": "images/icon48.png",
+    "128": "images/icon128.png"
+  }
+}
