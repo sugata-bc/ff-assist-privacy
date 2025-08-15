@@ -25,3 +25,7 @@ build/
 
 # Local storage
 .chrome-storage/
+
+# Chrome拡張機能のディレクトリを除外
+ff-assist_*/
+ff-assist/
